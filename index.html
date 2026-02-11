@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>給最親愛的媽媽 ❤️ 永遠的回憶盒子</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@700&family=Noto+Sans+TC:wght@400;500&family=Zhi+Mang+Xing&display=swap" rel="stylesheet">
+<style>
+    :root {
+        --primary-gold: #b8860b;
+        --warm-bg: #fffbf0;
+        --soft-brown: #8b4513;
+        --accent-orange: #e67e22;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+        margin: 0; padding: 0;
+        background-color: var(--warm-bg);
+        background-image: url('https://www.transparenttextures.com/patterns/pinstriped-suit.png');
+        font-family: 'Noto Sans TC', sans-serif;
+        color: #444;
+        overflow-x: hidden;
+    }
+    
+    .petal {
+        position: fixed; top: -1vh; font-size: 1.2rem; color: #ffb6c1; opacity: 0.7; z-index: 999;
+        animation: fall linear infinite;
+    }
+    @keyframes fall {
+        to { transform: translateY(105vh) rotate(360deg) translateX(20px); }
+    }
+
+    header {
+        text-align: center; padding: 80px 20px;
+        background: white;
+        border-bottom: 5px solid var(--primary-gold);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.05);
+    }
+    h1 { font-family: 'Noto Serif TC', serif; font-size: clamp(1.8rem, 7vw, 3rem); color: var(--soft-brown); margin-bottom: 10px; }
+    p.subtitle { font-size: 1.1rem; color: #888; letter-spacing: 3px; }
+
+    .intro-card {
+        max-width: 850px;
+        margin: 40px auto;
+        background: white;
+        padding: 40px;
+        border-radius: 15px;
+        box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        border-left: 10px solid var(--primary-gold);
+        line-height: 1.8;
+    }
+
+    .gallery {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+        gap: 40px;
+        padding: 40px;
+        max-width: 1300px;
+        margin: 0 auto;
+    }
+    .polaroid {
+        background: white;
+        padding: 15px 15px 60px 15px;
+        box-shadow: 0 12px 25px rgba(0,0,0,0.1);
+        transition: transform 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        cursor: pointer;
+        border: 1px solid #eee;
+        position: relative;
+    }
+    .polaroid img {
+        width: 100%;
+        height: 300px;
+        object-fit: cover;
+    }
+    .polaroid:hover {
+        transform: scale(1.05) rotate(0deg) !important;
+        z-index: 100;
+    }
+    .polaroid::after {
+        content: '珍藏瞬間';
+        font-family: 'Zhi Mang Xing', cursive;
+        display: block;
+        text-align: center;
+        margin-top: 15px;
+        font-size: 1.4rem;
+        color: var(--soft-brown);
+    }
+
+    .message-box {
+        text-align: center; padding: 60px 40px; background: #fffcf5;
+        margin: 60px auto; max-width: 750px; border-radius: 0 60px 0 60px;
+        box-shadow: 0 20px 50px rgba(0,0,0,0.05);
+        border: 2px solid #f0e6cc;
+        min-height: 400px;
+    }
+    #typewriter {
+        font-size: 1.3rem; line-height: 2.2; text-align: left;
+        white-space: pre-wrap;
+        display: inline-block;
+        font-family: 'Noto Serif TC', serif;
+        color: var(--soft-brown);
+    }
+
+    #audio-control {
+        position: fixed; bottom: 30px; right: 30px;
+        background: white; width: 65px; height: 65px; border-radius: 50%;
+        display: flex; align-items: center; justify-content: center;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        cursor: pointer; z-index: 1000; font-size: 2rem;
+        border: 3px solid var(--primary-gold);
+    }
+
+    @media (max-width: 600px) { 
+        .gallery { padding: 20px; grid-template-columns: 1fr; } 
+        .message-box { padding: 30px 20px; margin: 20px; }
+    }
+</style>
+</head>
+<body>
+
+<div id="yt-player" style="position: absolute; top: -9999px; left: -9999px;"></div>
+<div id="audio-control" onclick="toggleAudio()">⏳</div>
+
+<header>
+    <div style="font-size: 3.5rem; margin-bottom: 10px;">👵</div>
+    <h1>給最親愛的媽媽 ❤️</h1>
+    <p class="subtitle">我們的時光，我們永遠記得</p>
+</header>
+
+<div class="intro-card">
+    <h2 style="color: var(--soft-brown); margin-top: 0;">親愛的媽媽：</h2>
+    <p style="font-size: 1.2rem; color: #555;">
+        這些照片記錄了妳最開心的樣子。妳看，孩子們在妳身邊笑得多燦爛，孫子親妳的那一刻，真的是世界上最美的風景。<br>
+        雖然時間會走，記憶可能會調皮地躲起來，<br>
+        但沒關係，我會幫妳把所有美好的瞬間都鎖在這個盒子裡。<br>
+        只要妳想看，我們隨時都在。
+    </p>
+</div>
+
+<div class="gallery" id="photoWall">
+    <!-- 加入所有珍貴的照片 -->
+    <div class="polaroid" style="transform: rotate(-2deg);"><img src="mom_photo_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(3deg);"><img src="mom_photo_2.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-1deg);"><img src="family_kiss_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(4deg);"><img src="mom_feed.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-3deg);"><img src="family_indoor_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(2deg);"><img src="family_standing_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-2deg);"><img src="mom_tricycle.jpg"></div>
+    <div class="polaroid" style="transform: rotate(3deg);"><img src="family_music_box.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-1deg);"><img src="mom_stroller_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(4deg);"><img src="family_walk.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-3deg);"><img src="shoulder_ride_2.jpg"></div>
+    <div class="polaroid" style="transform: rotate(2deg);"><img src="red_envelope_2.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-2deg);"><img src="grass_sit_2.jpg"></div>
+    <div class="polaroid" style="transform: rotate(3deg);"><img src="family_statue_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-1deg);"><img src="family_sign_1.jpg"></div>
+    <div class="polaroid" style="transform: rotate(2deg);"><img src="straw_bear_2.jpg"></div>
+    <div class="polaroid" style="transform: rotate(-4deg);"><img src="grandpa_horse.jpg"></div>
+</div>
+
+<div class="message-box">
+    <div id="typewriter"></div>
+</div>
+
+<script>
+    var tag = document.createElement('script');
+    tag.src = "https://www.youtube.com/iframe_api";
+    var firstScriptTag = document.getElementsByTagName('script')[0];
+    firstScriptTag.parentNode.insertBefore(tag, firstScriptTag);
+
+    var player;
+    function onYouTubeIframeAPIReady() {
+        player = new YT.Player('yt-player', {
+            height: '0', width: '0', videoId: '7Xp9jA0yP-Y',
+            playerVars: { 'autoplay': 0, 'loop': 1 },
+            events: {
+                'onReady': () => { document.getElementById('audio-control').innerText = "🔇"; }
+            }
+        });
+    }
+
+    function toggleAudio() {
+        const btn = document.getElementById('audio-control');
+        if (player.getPlayerState() === 1) {
+            player.pauseVideo(); btn.innerText = "🔇";
+        } else {
+            player.playVideo(); btn.innerText = "🔊";
+        }
+    }
+
+    const message = "親愛的媽媽：\\n\\n看著這些照片，我發現最美的風景其實一直都在家裡。\\n\\n謝謝妳辛辛苦苦拉拔我長大。看到孫子湊過去親妳的那一幕，我真的很感動。那種溫暖的連結，是任何病痛都帶不走的。\\n\\n我會一直握著妳的手，就像妳以前牽著我一樣。\\n妳不需要擔心忘記什麼，因為妳生命中所有的愛，我都幫妳記好了。\\n\\n妳永遠是我們這一家子的寶貝。";
+    let index = 0;
+    function typeWriter() {
+        if (index < message.length) {
+            document.getElementById("typewriter").innerHTML += message.charAt(index);
+            index++;
+            setTimeout(typeWriter, 130);
+        }
+    }
+
+    function createPetal() {
+        const petal = document.createElement('div');
+        petal.className = 'petal';
+        petal.innerHTML = '🌸';
+        petal.style.left = Math.random() * 100 + 'vw';
+        petal.style.animationDuration = Math.random() * 3 + 4 + 's';
+        document.body.appendChild(petal);
+        setTimeout(() => petal.remove(), 7000);
+    }
+    setInterval(createPetal, 600);
+
+    window.onload = () => { setTimeout(typeWriter, 1500); };
+</script>
+</body>
+</html>
